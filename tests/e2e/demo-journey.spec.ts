@@ -16,7 +16,7 @@ test.describe('desktop', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     const t0 = Date.now();
-    await page.goto('/');
+    await page.goto('./');
     // See Situation Inbox
     await expect(page.getByRole('heading', { level: 1, name: '6 things need your attention' })).toBeVisible();
     expect(Date.now() - t0).toBeLessThan(3000);
@@ -58,20 +58,20 @@ test.describe('desktop', () => {
   });
 
   test('evidence for a missing document and the injection flag', async ({ page }) => {
-    await page.goto('/#/inbox/commitments');
+    await page.goto('./#/inbox/commitments');
     await page.getByRole('link', { name: /Signed NDA not found/ }).click();
     await expect(page.getByText('Closest match Nexus found')).toBeVisible();
     await expect(page.getByText(/Where Nexus looked/)).toBeVisible();
     await page.screenshot({ path: `${SHOTS}/05-missing-document.png` });
 
-    await page.goto('/#/sources?open=em-injection');
+    await page.goto('./#/sources?open=em-injection');
     await expect(page.getByText(/Contains text addressed to AI assistants/)).toBeVisible();
     await page.screenshot({ path: `${SHOTS}/06-sources-injection-flag.png` });
     await noSeriousA11yIssues(page);
   });
 
   test('uncertain match is labelled Possible and offers "different events"', async ({ page }) => {
-    await page.goto('/#/inbox/conflicts');
+    await page.goto('./#/inbox/conflicts');
     await page.getByRole('link', { name: /Call with Priya/ }).click();
     await expect(page.getByRole('article').getByText('Possible', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Choose the correct version' }).click();
@@ -81,20 +81,20 @@ test.describe('desktop', () => {
   });
 
   test('other pages pass accessibility checks, including dark mode', async ({ page }) => {
-    for (const path of ['/#/about', '/#/activity', '/#/inbox/resolved']) {
+    for (const path of ['./#/about', './#/activity', './#/inbox/resolved']) {
       await page.goto(path);
       await page.waitForTimeout(200);
       await noSeriousA11yIssues(page);
     }
     await page.emulateMedia({ colorScheme: 'dark' });
-    await page.goto('/#/inbox/needs_attention');
+    await page.goto('./#/inbox/needs_attention');
     await page.waitForTimeout(300);
     await noSeriousA11yIssues(page);
     await page.screenshot({ path: `${SHOTS}/07-dark.png` });
   });
 
   test('keyboard only: tab to a situation and open it', async ({ page }) => {
-    await page.goto('/#/inbox/waiting');
+    await page.goto('./#/inbox/waiting');
     await page.getByRole('link', { name: /Waiting on panel names/ }).focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('heading', { level: 2, name: /Waiting on panel names/ })).toBeVisible();
@@ -105,7 +105,7 @@ test.describe('mobile', () => {
   test.skip(({ isMobile }) => !isMobile, 'mobile only');
 
   test('list → detail → back, no horizontal scroll, accessible', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.getByRole('heading', { level: 1, name: '6 things need your attention' })).toBeVisible();
     await page.screenshot({ path: `${SHOTS}/08-mobile-inbox.png` });
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -123,7 +123,7 @@ test.describe('mobile', () => {
 
 test.describe('research session', () => {
   test('setup, first exposure and comparison are accessible and blind', async ({ page, isMobile }) => {
-    await page.goto('/#/research');
+    await page.goto('./#/research');
     await noSeriousA11yIssues(page);
     await page.getByLabel('Participant ID').fill('P03');
     await page.getByLabel('Segment').selectOption('Consultant / freelancer');

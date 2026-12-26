@@ -4,6 +4,8 @@
 
 > **Status:** working MVP in **demo mode** with fictional data. No real accounts are connected, no AI model is called, and nothing has been validated with real users yet.
 
+**Try the demo:** https://gaurav-product.github.io/portfolio/live/nexus/ (fictional data, kept only in your browser; no accounts, no AI). The portfolio site's deploy builds it from this repository's `main`.
+
 ![Nexus Situation Inbox](docs/assets/screenshots/01-inbox.png)
 
 ## What it is (and isn't)
@@ -61,6 +63,7 @@ None are needed for the demo. See [`.env.example`](.env.example) for the optiona
 ```bash
 npm test                     # 95 engine + 21 UI tests
 npm run build && npm run test:e2e   # demo journey + accessibility (desktop, dark, mobile)
+E2E_BASE=https://gaurav-product.github.io/portfolio/live/nexus/ npm run test:e2e   # the same journey against the hosted demo
 npm run typecheck
 npm run check:secrets
 npm run build:single         # one self-contained HTML file for hosting anywhere
